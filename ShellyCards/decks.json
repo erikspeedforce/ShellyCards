@@ -1,0 +1,15 @@
+{
+  "Decks": [
+    {
+      "Name": "Jaja",
+      "SourceLangauge": "Deutsch",
+      "TargetLangauge": "Englisch",
+      "VocabularyCards": [
+        {
+          "SourceLanguageVoc": "Haus",
+          "TargetLanguageVoc": "House"
+        }
+      ]
+    }
+  ]
+}

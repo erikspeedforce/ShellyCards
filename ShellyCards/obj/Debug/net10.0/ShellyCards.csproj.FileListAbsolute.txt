@@ -17,3 +17,4 @@
 /Users/eramani/RiderProjects/ShellyCards/ShellyCards/obj/Debug/net10.0/ShellyCards.genruntimeconfig.cache
 /Users/eramani/RiderProjects/ShellyCards/ShellyCards/obj/Debug/net10.0/ref/ShellyCards.dll
 /Users/eramani/RiderProjects/ShellyCards/ShellyCards/bin/Debug/net10.0/smslant.flf
+/Users/eramani/RiderProjects/ShellyCards/ShellyCards/obj/Debug/net10.0/ShellyCards.sourcelink.json
