@@ -5,7 +5,9 @@ using System.Text.Json;
 
 public static class DeckCreation
 {
-    public static void DeckCreationLogic()
+    public const string StartLearning = "Mit Lernen beginnen";
+    public const string GoBackToMenu = "Zurück zum Startbildschirm";
+    public static void Run()
     {
         AnsiConsole.Clear();
         AnsiConsole.WriteLine();
@@ -54,7 +56,11 @@ public static class DeckCreation
         if (File.Exists(jsonPath))
         {
             string json = File.ReadAllText(jsonPath);
-            deckList = JsonSerializer.Deserialize<DeckList>(json) ?? new();
+            
+            if (!string.IsNullOrWhiteSpace(json))
+            {
+                deckList = JsonSerializer.Deserialize<DeckList>(json) ?? new();
+            }
         }
 
         Deck deck = new();
@@ -65,7 +71,7 @@ public static class DeckCreation
         bool stopDeckCreation = false;
 
         int cardCounter = 1;
-        while (stopDeckCreation == false)
+        while (!stopDeckCreation)
         {
             VocabularyCard vocabularyCard = new();
             var sourceLanguageVoc = AnsiConsole.Ask<string>(
@@ -98,5 +104,43 @@ public static class DeckCreation
         var options = new JsonSerializerOptions { WriteIndented = true };
         string updatedJson = JsonSerializer.Serialize(deckList, options);
         File.WriteAllText(jsonPath, updatedJson);
+        
+        AnsiConsole.Clear();
+        AnsiConsole.WriteLine();
+        AnsiConsole.Write(
+            new Rule(
+                $"[bold]Dein Deck [[[green]{deck.Name}[/]]] ist fertig![/]").LeftJustified()
+        );
+    
+        AnsiConsole.WriteLine();
+        var table = new Table()
+            .RoundedBorder()
+            .BorderColor(Color.Green);
+        table.AddColumn(deck.SourceLangauge, col => col.Width(20).Centered());
+        table.AddColumn(deck.TargetLangauge, col => col.Width(20).Centered());
+
+        foreach (var card in deck.VocabularyCards)
+        {
+            table.AddRow(card.SourceLanguageVoc, card.TargetLanguageVoc);
+        }
+    
+        AnsiConsole.Write(table);
+        AnsiConsole.WriteLine();
+    
+        var deckCreationFinishedChoice = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .HighlightStyle(new Style(foreground: Color.LightSkyBlue1))
+                .AddChoices(
+                    StartLearning,
+                    GoBackToMenu,
+                    Menu.EditDeck,
+                    Menu.DeleteDeck
+                )
+        );
+
+        if (deckCreationFinishedChoice == GoBackToMenu)
+        {
+            Menu.CallMenu();
+        }
     }
 }

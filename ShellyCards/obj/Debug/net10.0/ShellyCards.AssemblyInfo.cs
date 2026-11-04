@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ShellyCards")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3fef8f4f388e06ff8ae9c7681be6f36315695f24")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+52860b63e14cbb904a56b6388033e23b51960d11")]
 [assembly: System.Reflection.AssemblyProductAttribute("ShellyCards")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ShellyCards")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
