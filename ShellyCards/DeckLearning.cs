@@ -56,14 +56,31 @@ public static class DeckLearning
         int finishedVocs = 0;
         while (vocabularyCards.Any(c => c.CorrectCount < MaxCorrectCount))
         {
+            AnsiConsole.Clear();
             string givenVoc;
             string answerVoc;
             List<VocabularyCard> openVocCards = vocabularyCards
                 .Where(c => c.CorrectCount < MaxCorrectCount)
                 .ToList();
+
+            int newVocsCount = vocabularyCards.Count(c => c.CorrectCount < MaxCorrectCount);
+            int finishedVocsCount = vocabularyCards.Count(c => c.CorrectCount == MaxCorrectCount);
+
+            var vocsChart = new BarChart()
+                .Width(50)
+                .Label("Lernstatus")
+                .CenterLabel()
+                .AddItem("Neu", newVocsCount, Color.Red)
+                .AddItem("Fertig", finishedVocsCount, Color.LightGreen);
             
-            AnsiConsole.WriteLine(vocabularyCards.Count);
-            AnsiConsole.WriteLine(openVocCards.Count);
+            
+            AnsiConsole.Write(
+                new Rule(
+                        "[bold]Deck lernen [/]")
+                    .LeftJustified()
+            );
+            AnsiConsole.Write(vocsChart);
+            AnsiConsole.WriteLine();
 
             var randomCard = openVocCards[new Random().Next(0, openVocCards.Count)];
 
@@ -87,7 +104,7 @@ public static class DeckLearning
 
             AnsiConsole.Write(showVocCard);
 
-            var answer = AnsiConsole.Ask<string>("Wie lautet die [green]Übersetzung[/]?");
+            var answer = AnsiConsole.Ask<string>("Übersetzung: [lightgreen]> [/]");
             if (answer == answerVoc)
             {
                 randomCard.CorrectCount++;
@@ -97,11 +114,6 @@ public static class DeckLearning
                 }
 
                 AnsiConsole.Clear();
-                AnsiConsole.Write(
-                    new Rule(
-                            $"[bold]Deck lernen ({finishedVocs}/{vocabularyCards.Count})[/]")
-                        .LeftJustified()
-                );
             }
         }
     }
