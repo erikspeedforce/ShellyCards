@@ -16,21 +16,10 @@ public static class DeckChoice
         );
         
         string jsonPath = "decks.json";
-        DeckList deckList = new();
-        
         if (File.Exists(jsonPath))
         {
-            string json = File.ReadAllText(jsonPath);
-
-            if (!string.IsNullOrWhiteSpace(json))
-            {
-                deckList = JsonSerializer.Deserialize<DeckList>(json) ?? new();
-            }
-
-            if (deckList.Decks.Count == 0)
-            {
-                NoDecksFound();
-            }
+            DeckList deckList;
+            deckList = HelperFunction.GetDecklistByJson(jsonPath);
             
             var deckChoice = AnsiConsole.Prompt(
                 new SelectionPrompt<Deck>()
@@ -44,7 +33,7 @@ public static class DeckChoice
         }
     }
 
-    private static void NoDecksFound()
+    public static void NoDecksFound()
     {
         var noDecksPanel = new Panel(
                 "[red]Keine Decks gefunden.[/]"

@@ -100,10 +100,8 @@ public static class DeckCreation
         }
 
         deckList.Decks.Add(deck);
-
-        var options = new JsonSerializerOptions { WriteIndented = true };
-        string updatedJson = JsonSerializer.Serialize(deckList, options);
-        File.WriteAllText(jsonPath, updatedJson);
+        
+        HelperFunction.saveJson(deckList, jsonPath);
         
         AnsiConsole.Clear();
         AnsiConsole.WriteLine();
@@ -138,6 +136,19 @@ public static class DeckCreation
                 )
         );
 
+        switch (deckCreationFinishedChoice)
+        {
+            case StartLearning:
+                DeckLearning.Run(deck);
+                break;
+            case GoBackToMenu:
+                Menu.CallMenu();
+                break;
+            case Menu.DeleteDeck:
+                DeckDeletion.DeleteDeck(deck, deckList, jsonPath);
+                break;
+        }
+        
         if (deckCreationFinishedChoice == GoBackToMenu)
         {
             Menu.CallMenu();

@@ -28,10 +28,30 @@ public static class DeckLearning
                 .HighlightStyle(new Style(foreground: Color.LightSkyBlue1))
                 .AddChoices(
                     deck.TargetLangauge,
-                    deck.SourceLangauge
+                    deck.SourceLangauge,
+                    DeckCreation.GoBackToMenu
                 )
-                .UseConverter(l => l == deck.TargetLangauge ? targetLanguageOption : sourceLanguageOption)
+                .UseConverter(l =>
+                {
+                    if (l == deck.TargetLangauge)
+                    {
+                        return targetLanguageOption;
+                    } else if (l == deck.SourceLangauge)
+                    {
+                        return sourceLanguageOption;
+                    }
+                    else
+                    {
+                        return DeckCreation.GoBackToMenu;
+                    }
+                })
         );
+
+        if (languageChoice == DeckCreation.GoBackToMenu)
+        {
+            Menu.CallMenu();
+            return;
+        }
         
         int finishedVocs = 0;
         while (vocabularyCards.Any(c => c.CorrectCount < MaxCorrectCount))

@@ -30,14 +30,20 @@ public static class Menu
                 )
         );
 
-        if (menuChoice == NewDeck)
+        switch (menuChoice)
         {
-            DeckCreation.Run();
-        }
-
-        if (menuChoice == ChooseDeck)
-        {
-            DeckChoice.Run();
+            case NewDeck:
+                DeckCreation.Run();
+                break;
+            case ChooseDeck:
+                DeckChoice.Run();
+                break;
+            case EditDeck:
+                DeckEdit.Run();
+                break;
+            case DeleteDeck:
+                DeckDeletion.Run();
+                break;
         }
     }
 }
