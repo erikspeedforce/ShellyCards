@@ -66,21 +66,13 @@ public static class DeckLearning
             int newVocsCount = vocabularyCards.Count(c => c.CorrectCount < MaxCorrectCount);
             int finishedVocsCount = vocabularyCards.Count(c => c.CorrectCount == MaxCorrectCount);
 
-            var vocsChart = new BarChart()
-                .Width(50)
-                .Label("Lernstatus")
-                .CenterLabel()
-                .AddItem("Neu", newVocsCount, Color.Red)
-                .AddItem("Fertig", finishedVocsCount, Color.LightGreen);
-            
-            
             AnsiConsole.Write(
                 new Rule(
                         "[bold]Deck lernen [/]")
                     .LeftJustified()
             );
-            AnsiConsole.Write(vocsChart);
-            AnsiConsole.WriteLine();
+
+            SaveProgress(newVocsCount, finishedVocsCount);
 
             var randomCard = openVocCards[new Random().Next(0, openVocCards.Count)];
 
@@ -112,9 +104,19 @@ public static class DeckLearning
                 {
                     finishedVocs++;
                 }
-
-                AnsiConsole.Clear();
             }
         }
+    }
+
+    private static void SaveProgress(int newCount, int finishedCount)
+    {
+        AnsiConsole.WriteLine();
+        AnsiConsole.Write(
+            new BreakdownChart()
+                .Width(50)
+                .AddItem("Fertig", finishedCount, Color.LightGreen)
+                .AddItem("Neu", newCount, Color.Grey27)
+        );
+        AnsiConsole.WriteLine();
     }
 }
