@@ -5,7 +5,7 @@ namespace ShellyCards;
 public static class Menu
 {
     public const string NewDeck = "Neues Deck erstellen";
-    public const string ChooseDeck = "Deck auswählen";
+    public const string ChooseDeck = "Deck lernen";
     public const string EditDeck = "Deck bearbeiten";
     public const string DeleteDeck = "Deck löschen";
     public static void CallMenu()

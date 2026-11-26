@@ -36,13 +36,12 @@ public static class HelperFunction
         File.WriteAllText(jsonPath, updatedJson);
     }
 
-    public static void GoBackToMenuLoading()
+    public static void GoBackToMenuLoading(int i = 3)
     {
         AnsiConsole.Status()
             .Spinner(Spinner.Known.Dots)
             .Start(DeckCreation.GoBackToMenu + "...", ctx =>
             {
-                var i = 3;
                 while (i > 0)
                 {
                     ctx.Status(DeckCreation.GoBackToMenu + "in ... " + $"[lightskyblue1]{i}[/]");

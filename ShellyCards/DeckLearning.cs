@@ -76,29 +76,103 @@ public static class DeckLearning
 
             var randomCard = openVocCards[new Random().Next(0, openVocCards.Count)];
 
+            var panelLanguage = string.Empty;
             if (languageChoice == deck.TargetLangauge)
             {
                 givenVoc = randomCard.SourceLanguageVoc;
                 answerVoc = randomCard.TargetLanguageVoc;
+                panelLanguage = deck.SourceLangauge;
             }
             else
             {
                 givenVoc = randomCard.TargetLanguageVoc;
                 answerVoc = randomCard.SourceLanguageVoc;
+                panelLanguage = deck.SourceLangauge;
             }
 
             var showVocCard = new Panel(
                    givenVoc 
                 )
-                .Header(languageChoice)
+                .Header(panelLanguage)
                 .Padding(8, 1)
                 .BorderStyle(Style.Parse("lightskyblue1"));
 
             AnsiConsole.Write(showVocCard);
 
             var answer = AnsiConsole.Ask<string>("Übersetzung: [lightgreen]> [/]");
-            if (answer == answerVoc)
+
+            if (answer != answerVoc)
             {
+                bool done = false;
+                while (!done)
+                {
+                    AnsiConsole.Status()
+                        .Spinner(Spinner.Known.Dots)
+                        .Start("...", ctx =>
+                        {
+                            var i = 3;
+                            while (i > 0)
+                            {
+                                ctx.Status($"[red]Falsch![/] Richtig ist: [lightgreen]{answerVoc}[/]");
+                                Thread.Sleep(1000);
+                                i--;
+                            }
+                        });
+                    
+                    AnsiConsole.Clear();
+                    
+                    AnsiConsole.Write(
+                        new Rule(
+                                "[bold]Deck lernen [/]")
+                            .LeftJustified()
+                    );
+                    
+                    SaveProgress(newVocsCount, finishedVocsCount);
+
+                    var showVocCard2 = new Panel(
+                            givenVoc 
+                        )
+                        .Header(panelLanguage)
+                        .Padding(8, 1)
+                        .BorderStyle(Style.Parse("lightskyblue1"));
+
+                    AnsiConsole.Write(showVocCard2);
+                    
+                    answer = AnsiConsole.Ask<string>("Übersetzung: [lightgreen]> [/]");
+                    if (answer == answerVoc)
+                    {
+                        AnsiConsole.Status()
+                            .Spinner(Spinner.Known.Dots)
+                            .Start("[lightgreen]Richtig![/]", ctx =>
+                            {
+                                var i = 1;
+                                while (i > 0)
+                                {
+                                    ctx.Status("[lightgreen]Richtig![/]");
+                                    Thread.Sleep(800);
+                                    i--;
+                                }
+                            });
+                        
+                        done = true;
+                    }
+                }
+            }
+            else
+            {
+                AnsiConsole.Status()
+                    .Spinner(Spinner.Known.Dots)
+                    .Start("[lightgreen]Richtig![/]", ctx =>
+                    {
+                        var i = 1;
+                        while (i > 0)
+                        {
+                            ctx.Status("[lightgreen]Richtig![/]");
+                            Thread.Sleep(800);
+                            i--;
+                        }
+                    });
+                
                 randomCard.CorrectCount++;
                 if (randomCard.CorrectCount == MaxCorrectCount)
                 {
@@ -106,6 +180,22 @@ public static class DeckLearning
                 }
             }
         }
+        
+        AnsiConsole.Clear();
+        AnsiConsole.WriteLine();
+        AnsiConsole.Write(
+            new Rule(
+                "[bold]Deck lernen[/]").LeftJustified()
+        );
+        SaveProgress(0, vocabularyCards.Count);
+        foreach (char c in "Glückwunsch, du hast das Deck erfolreich gelernt!")
+        {
+            AnsiConsole.Markup($"[lightgreen]{c}[/]");
+            Thread.Sleep(20);
+        }
+
+        AnsiConsole.WriteLine();
+        HelperFunction.GoBackToMenuLoading(5);
     }
 
     private static void SaveProgress(int newCount, int finishedCount)

@@ -144,6 +144,9 @@ public static class DeckCreation
             case GoBackToMenu:
                 Menu.CallMenu();
                 break;
+            case Menu.EditDeck:
+                DeckEdit.Run();
+                break;
             case Menu.DeleteDeck:
                 DeckDeletion.DeleteDeck(deck, deckList, jsonPath);
                 break;
