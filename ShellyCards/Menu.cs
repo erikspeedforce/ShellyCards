@@ -10,7 +10,7 @@ public static class Menu
     public const string DeleteDeck = "Deck löschen";
     public static void CallMenu()
     {
-        var font = FigletFont.Load("smslant.flf");
+        var font = FigletFont.Load(Path.Combine(AppContext.BaseDirectory, "smslant.flf"));
 
         AnsiConsole.Clear();
         AnsiConsole.Write(

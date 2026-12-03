@@ -5,6 +5,8 @@ using Spectre.Console;
 
 public static class HelperFunction
 {
+    public static readonly string JsonPath = Path.Combine(AppContext.BaseDirectory, "decks.json");
+
     public static void ErrorMessage()
     {
         AnsiConsole.MarkupLine("[red]Es ist ein Fehler aufgetreten. Programm wird geschlossen. [/]");

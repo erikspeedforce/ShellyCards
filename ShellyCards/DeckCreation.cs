@@ -50,7 +50,7 @@ public static class DeckCreation
             return;
         }
 
-        string jsonPath = "decks.json";
+        string jsonPath = HelperFunction.JsonPath;
         DeckList deckList = new();
 
         if (File.Exists(jsonPath))

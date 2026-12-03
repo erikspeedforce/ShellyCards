@@ -18,7 +18,7 @@ public class DeckEdit
                 "[bold]Deck bearbeiten[/]").LeftJustified()
         );
         
-        string jsonPath = "decks.json";
+        string jsonPath = HelperFunction.JsonPath;
         if (File.Exists(jsonPath))
         {
             DeckList deckList;

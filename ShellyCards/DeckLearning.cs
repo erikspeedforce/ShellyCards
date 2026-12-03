@@ -87,7 +87,7 @@ public static class DeckLearning
             {
                 givenVoc = randomCard.TargetLanguageVoc;
                 answerVoc = randomCard.SourceLanguageVoc;
-                panelLanguage = deck.SourceLangauge;
+                panelLanguage = deck.TargetLangauge;
             }
 
             var showVocCard = new Panel(
@@ -101,8 +101,13 @@ public static class DeckLearning
 
             var answer = AnsiConsole.Ask<string>("Übersetzung: [lightgreen]> [/]");
 
-            if (answer != answerVoc)
+            if (!IsCorrect(answer, answerVoc))
             {
+                if (randomCard.CorrectCount > 0)
+                {
+                    randomCard.CorrectCount--;
+                }
+                
                 bool done = false;
                 while (!done)
                 {
@@ -139,7 +144,7 @@ public static class DeckLearning
                     AnsiConsole.Write(showVocCard2);
                     
                     answer = AnsiConsole.Ask<string>("Übersetzung: [lightgreen]> [/]");
-                    if (answer == answerVoc)
+                    if (IsCorrect(answer, answerVoc))
                     {
                         AnsiConsole.Status()
                             .Spinner(Spinner.Known.Dots)
@@ -197,7 +202,7 @@ public static class DeckLearning
         AnsiConsole.WriteLine();
         HelperFunction.GoBackToMenuLoading(5);
     }
-
+    
     private static void SaveProgress(int newCount, int finishedCount)
     {
         AnsiConsole.WriteLine();
@@ -208,5 +213,10 @@ public static class DeckLearning
                 .AddItem("Neu", newCount, Color.Grey27)
         );
         AnsiConsole.WriteLine();
+    }
+
+    private static bool IsCorrect(string answer, string correctAnswer)
+    {
+        return answer.Trim().Equals(correctAnswer.Trim(), StringComparison.OrdinalIgnoreCase);
     }
 }
